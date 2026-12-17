@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Selected learning design examples from CJ STEM Lab by Taylor Clark Jones. Explore guided computer science and STEM activities.">
+  <title>CJ STEM Lab | Learning Design Showcase</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="CJ STEM Lab Examples home"><span class="mark">CJ</span><span>CJ STEM Lab <small>Learning design showcase</small></span></a>
+      <nav aria-label="Main navigation"><a href="#about">About</a><a href="#examples">Examples</a><a href="#approach">Design approach</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-text">
+        <p class="eyebrow">A project by Taylor Clark Jones · Computer Science Educator</p>
+        <h1>Learning by <span>building, coding, and discovering.</span></h1>
+        <p class="lead">CJ STEM Lab is an educational design initiative created to give middle-school learners meaningful, interactive STEM and computer science experiences—and support the teachers who guide them.</p>
+        <p class="subtle">This curated showcase shares selected examples and design decisions from the project. The full curriculum platform is a separate work in development.</p>
+        <div class="actions"><a class="button primary" href="#examples">Explore the demos <span aria-hidden="true">↘</span></a><a class="button outline" href="#about">About the project</a></div>
+      </div>
+      <div class="hero-art" aria-label="Three learning modes: build, code, create">
+        <div class="visual-top"><strong>THE LEARNING LAB</strong><span class="live-dot">Try it yourself</span></div>
+        <div class="mode-tile build"><span class="glyph">↗</span><div><strong>Build</strong><p>Test ideas. Investigate systems.</p></div><span class="arrow">01</span></div>
+        <div class="mode-tile code"><span class="glyph codeglyph">&lt;/&gt;</span><div><strong>Code</strong><p>Trace logic. Solve problems.</p></div><span class="arrow">02</span></div>
+        <div class="mode-tile create"><span class="glyph">✳</span><div><strong>Create</strong><p>Design. Explain. Revise.</p></div><span class="arrow">03</span></div>
+        <div class="art-footer"><span>Observe</span><span>→</span><span>Explore</span><span>→</span><span>Explain</span></div>
+      </div>
+    </section>
+
+    <section class="wrap section about" id="about">
+      <div class="section-heading"><p class="eyebrow">About the project</p><h2>Built from a classroom need.</h2><p>Standards tell teachers what students should know. They do not plan tomorrow’s lesson. CJ STEM Lab grew from my experience teaching multiple STEM and computer science courses, where creating coherent, engaging instruction requires more than a collection of activities.</p></div>
+      <div class="about-grid">
+        <article class="surface"><h3>The goal</h3><p>Give teachers adaptable instructional materials and learners a progression from explicit teaching to independent problem-solving, with meaningful feedback and opportunities to revise.</p></article>
+        <article class="surface"><h3>Who it serves</h3><p>The initial focus is Grades 6–8: STEM foundations, computer literacy and digital systems, and computer science. Content is designed around realistic classroom time, device, and resource constraints.</p></article>
+        <article class="surface"><h3>My role</h3><p>I design the learning objectives, activities, scaffolds, visual experience, and prototypes. I use AI coding tools to assist development, then test and refine the work against instructional goals.</p></article>
+      </div>
+    </section>
+
+    <section id="examples" class="wrap section">
+      <div class="section-heading"><p class="eyebrow">Selected examples</p><h2>Try the learning experiences.</h2><p>Two guided computer science activities and a condensed challenge library illustrate how the project connects concepts, action, feedback, and reflection.</p></div>
+      <article class="demo" id="event-demo">
+        <div class="demo-header"><div><span class="tag teal">Code Lab · Adapted example</span><h3>What happens when you click?</h3><p>Explore how a JavaScript event changes an HTML element. Predict the result, then test it.</p></div><span class="level">Beginner</span></div>
+        <div class="split">
+          <div class="code-panel">
+            <div class="code-label"><span>HTML + JavaScript</span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+            <pre><code><span class="syntax-tag">&lt;button</span> onclick="changeMessage()"&gt;
+  Click Me
+<span class="syntax-tag">&lt;/button&gt;</span>
+
+<span class="syntax-tag">&lt;p</span> id="message"&gt;Ready to code!&lt;/p&gt;
+
+<span class="syntax-key">function</span> changeMessage() {
+  document.getElementById("message")
+    .textContent =
+    <span class="syntax-string">"You built an interaction!"</span>;
+}</code></pre>
+          </div>
+          <div class="interactive">
+            <p class="step">1 · Predict</p><p>Which text will change when you press the button?</p>
+            <div class="choices" role="group" aria-label="Predict what changes">
+              <button class="choice" data-predict="button" aria-pressed="false">The label on the button</button>
+              <button class="choice" data-predict="message" aria-pressed="false">The paragraph below it</button>
+              <button class="choice" data-predict="nothing" aria-pressed="false">Nothing will change</button>
+            </div>
+            <p class="step">2 · Test</p>
+            <div class="result-box"><button id="run-event" class="button primary" disabled>Click Me</button><p id="message" aria-live="polite">Ready to code!</p></div>
+            <p id="event-feedback" class="feedback" aria-live="polite">Choose a prediction to unlock the test.</p>
+            <button class="text-button" id="event-reset" type="button">Reset activity</button>
+          </div>
+        </div>
+        <div class="reflection"><strong>Think further</strong><p>What would happen if the element's ID in the JavaScript didn't match the ID in the HTML? Explain before writing a fix.</p></div>
+      </article>
+
+      <article class="demo" id="route-demo">
+        <div class="demo-header"><div><span class="tag purple">Algorithm Lab · New showcase sample</span><h3>Find the fewest hops.</h3><p>Discover why breadth-first search explores nearby possibilities before moving farther away.</p></div><span class="level">Foundation</span></div>
+        <div class="split route-split">
+          <div>
+            <div class="network-panel">
+              <svg viewBox="0 0 440 300" role="img" aria-label="Undirected network: S connects to A and B; A connects to C, B connects to D, C connects to E, D connects to G, and E connects to G.">
+                <g class="edges"><path d="M60 150 L145 65 L240 65 L320 65 L385 150"/><path d="M60 150 L145 235 L260 235 L385 150"/></g>
+                <path id="solution-line" d="M60 150 L145 235 L260 235 L385 150" class="solution" visibility="hidden"/>
+                <g class="network-node" data-node="S" transform="translate(60 150)"><circle r="25"/><text>S</text></g>
+                <g class="network-node" data-node="A" transform="translate(145 65)"><circle r="25"/><text>A</text></g>
+                <g class="network-node" data-node="B" transform="translate(145 235)"><circle r="25"/><text>B</text></g>
+                <g class="network-node" data-node="C" transform="translate(240 65)"><circle r="25"/><text>C</text></g>
+                <g class="network-node" data-node="D" transform="translate(260 235)"><circle r="25"/><text>D</text></g>
+                <g class="network-node" data-node="E" transform="translate(320 65)"><circle r="25"/><text>E</text></g>
+                <g class="network-node" data-node="G" transform="translate(385 150)"><circle r="25"/><text>G</text></g>
+                <g class="endpoint-label"><text x="60" y="193">START</text><text x="385" y="193">GOAL</text></g>
+              </svg>
+              <div class="legend"><span><i class="waiting-key"></i>Queued</span><span><i class="visited-key"></i>Explored</span><span><i class="route-key"></i>Shortest path</span></div>
+            </div>
+            <div class="queue-box"><strong>Next to explore</strong><div id="queue" aria-live="polite"></div></div>
+          </div>
+          <div class="interactive">
+            <p class="step">1 · Make a prediction</p>
+            <p>Every connection costs one hop. Which route reaches G using fewer hops?</p>
+            <div class="choices" role="group" aria-label="Predict shortest network route">
+              <button class="choice" data-route="upper" aria-pressed="false">S → A → C → E → G</button>
+              <button class="choice" data-route="lower" aria-pressed="false">S → B → D → G</button>
+            </div>
+            <p class="step">2 · Explore one node at a time</p>
+            <p id="route-feedback" class="feedback" aria-live="polite">Choose a route prediction first. Then step through the queue.</p>
+            <div class="actions"><button class="button primary" id="route-step" disabled>Explore next node</button><button class="button outline" id="route-reset">Reset</button></div>
+            <p id="route-progress" class="subtle" aria-live="polite">0 nodes explored</p>
+          </div>
+        </div>
+        <div class="reflection"><strong>Think further</strong><p>Why doesn't a search that always follows the upper branch first guarantee the shortest route? How would the result change if the lower connection had a higher cost?</p></div>
+      </article>
+
+      <article class="demo" id="challenge-demo">
+        <div class="demo-header"><div><span class="tag yellow">Student Zone · Adapted example</span><h3>Pick a challenge.</h3><p>A small version of the original challenge-library filter gives learners a choice of task while maintaining distinct learning goals.</p></div></div>
+        <div class="filter-buttons" role="group" aria-label="Filter challenge categories">
+          <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button><button class="filter-btn" data-filter="build" aria-pressed="false">Build</button><button class="filter-btn" data-filter="code" aria-pressed="false">Code</button><button class="filter-btn" data-filter="create" aria-pressed="false">Create</button>
+        </div>
+        <div id="filter-status" class="subtle" aria-live="polite">Showing 3 challenges</div>
+        <div class="challenge-grid">
+          <article class="showcase-card" data-category="build"><div class="challenge-icon build">↗</div><span class="tag teal">Build</span><h4>Paper tower challenge</h4><p>Build a stable tower using only paper and tape. Measure its height and explain one improvement.</p></article>
+          <article class="showcase-card" data-category="code"><div class="challenge-icon code">&lt;/&gt;</div><span class="tag purple">Code</span><h4>Fix the broken button</h4><p>Trace an event handler and identify the mismatched element ID. Predict and test your fix.</p></article>
+          <article class="showcase-card" data-category="create"><div class="challenge-icon create">✳</div><span class="tag yellow">Create</span><h4>Invent a study tool</h4><p>Sketch an interface that helps a learner organize information and explain one design choice.</p></article>
+        </div>
+      </article>
+    </section>
+
+    <section class="wrap section" id="approach">
+      <div class="section-heading"><p class="eyebrow">Instructional design</p><h2>Not just an activity. A learning sequence.</h2><p>Each sample emphasizes an observable action and a reasoned explanation. A successful result is not enough if the learner cannot explain why it happened.</p></div>
+      <div class="process">
+        <article><span class="process-number">1</span><h3>Introduce</h3><p>Present the concept in approachable language and connect it to familiar experiences.</p></article>
+        <article><span class="process-number">2</span><h3>Predict</h3><p>Ask learners to reason about expected outcomes before executing a task.</p></article>
+        <article><span class="process-number">3</span><h3>Experiment</h3><p>Give immediate feedback through purposeful interactivity.</p></article>
+        <article><span class="process-number">4</span><h3>Explain</h3><p>Make thinking visible with a reflection or transfer question.</p></article>
+      </div>
+      <div class="case-study">
+        <div><h3>Teacher-facing design</h3><p>The broader CJ STEM Lab concept supports coherent instructional planning: learning targets, explicit examples, guided practice, differentiated materials, and assessed evidence of learning. These public examples focus on the learner experience; they do not include the full curriculum or internal materials.</p></div>
+        <div class="sample-plan"><span class="tag teal">Illustrative micro-lesson</span><h4>How information moves</h4><dl><dt>Objective</dt><dd>Trace a path through a network and explain why its length matters.</dd><dt>Practice</dt><dd>Predict, explore, and compare paths in the algorithm demo.</dd><dt>Evidence</dt><dd>Justify the fewest-hop path and identify when the rule may not apply.</dd></dl></div>
+      </div>
+    </section>
+    <footer><div class="wrap footer"><div class="brand"><span class="mark">CJ</span><span>CJ STEM Lab Examples<small>Selected public demonstrations · Taylor Clark Jones</small></span></div><p>Independent educational design portfolio. No student accounts, personal data collection, or commercial platform access.</p><a href="#top">Back to top ↑</a></div></footer>
+  </main>
+</body>
+</html>
